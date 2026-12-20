@@ -58,7 +58,7 @@ test('Context Menu',async({page})=>{
   
 })
 
-test.only('Custom Dropdown',async({page})=>{
+test('Custom Dropdown',async({page})=>{
 
   await page.getByRole('link',{name :'Custom Dropdown'}).click()
 
@@ -75,4 +75,24 @@ test.only('Custom Dropdown',async({page})=>{
  await page.getByRole('option', { name: 'Apple' }).click();
   // Verify selection
     await expect(page.getByText('Selected: Apple')).toBeVisible();
+})
+
+test('Drag and Drop',async({page})=>{
+
+  await page.getByText('Drag and Drop').click()
+  await expect(page).toHaveTitle('The Internet')
+
+  const source= page.locator('#column-a')
+  const target=page.locator('#column-b')
+
+  await expect(source).toContainText('A')
+  await expect(target).toContainText('B')
+
+  // drag opertion performed
+  await source.dragTo(target,{steps: 20})
+
+  await expect(source).toContainText('B')
+ await expect(target).toContainText('A')
+
+ console.log("drag and drop validated ")
 })

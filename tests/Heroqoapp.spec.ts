@@ -96,3 +96,24 @@ test('Drag and Drop(Need both)',async({page})=>{
 
  console.log("drag and drop validated ")
 })
+
+test('Dropdown',async({page})=>{
+
+await page.getByRole('link',{name:'Dropdown' ,exact:true}).click()
+
+await expect(page).toHaveURL('https://the-internet.herokuapp.com/dropdown')
+
+//title is visible or not
+
+await expect(page.getByRole('heading',{name:'Dropdown List'})).toBeVisible()
+console.log('page landed on dropdown')
+
+const drop=await page.locator('#dropdown')
+await drop.selectOption({label:'Option 1'})
+
+await expect(drop).toHaveValue('1')
+//validate alos same 
+await expect(drop.locator('option:checked')).toHaveText('Option 1')
+
+console.log('Dropdown selected')
+})

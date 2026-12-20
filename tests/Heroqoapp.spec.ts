@@ -109,7 +109,7 @@ await expect(page.getByRole('heading',{name:'Dropdown List'})).toBeVisible()
 console.log('page landed on dropdown')
 
 const drop=await page.locator('#dropdown')
-await drop.selectOption({label:'Option 1'})
+await drop.selectOption({label:'Option 1'})  // add 1 after check
 
 await expect(drop).toHaveValue('1')
 //validate alos same 

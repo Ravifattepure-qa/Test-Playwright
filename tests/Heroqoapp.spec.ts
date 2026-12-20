@@ -77,7 +77,7 @@ test('Custom Dropdown',async({page})=>{
     await expect(page.getByText('Selected: Apple')).toBeVisible();
 })
 
-test.only('Drag and Drop',async({page})=>{
+test('Drag and Drop',async({page})=>{
 
   await page.getByText('Drag and Drop').click()
   await expect(page).toHaveTitle('The Internet')

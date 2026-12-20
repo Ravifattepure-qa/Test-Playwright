@@ -13,6 +13,7 @@ export default defineConfig({
 
   workers: process.env.CI ? 1 : undefined,
 
+
   reporter: 'html',
 
   // Common settings for all tests
@@ -31,6 +32,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         channel: 'chrome',
+        headless:true,
       },
     },
   ],

@@ -16,9 +16,12 @@ test("login to app",async({page})=>{
    await  expect(page).toHaveURL("https://the-internet.herokuapp.com/")
 })
 
-test("checkboxes",async({page})=>{
+test.only("checkboxes",async({page})=>{
 
     await page.getByText("Checkboxes", {exact : true}).click()
+      // SCROLL in to view if needed
+      page.pause()
+     await page.getByText("Checkboxes").scrollIntoViewIfNeeded()
 
     await expect(page).toHaveTitle("The Internet")
     

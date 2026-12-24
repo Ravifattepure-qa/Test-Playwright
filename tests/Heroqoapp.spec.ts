@@ -16,7 +16,7 @@ test("login to app",async({page})=>{
    await  expect(page).toHaveURL("https://the-internet.herokuapp.com/")
 })
 
-test.only("checkboxes",async({page})=>{
+test("checkboxes",async({page})=>{
 
     await page.getByText("Checkboxes", {exact : true}).click()
       // SCROLL in to view if needed
@@ -119,4 +119,25 @@ await expect(drop).toHaveValue('1')
 await expect(drop.locator('option:checked')).toHaveText('Option 1')
 
 console.log('Dropdown selected')
+})
+
+test('File Upload',async({page})=>{
+
+  await page.getByRole('link', {name:'File Upload'}).click()
+
+  await page.locator('#file-upload').setInputFiles('c:/Users/Shree/Downloads/Resume.pdf')
+  //click on upload file
+
+  await page.getByRole('button',{name:'Upload'}).click()
+
+  //verify test
+  await expect(await page.getByText('File Uploaded!')).toBeVisible()
+
+})
+
+test.only('dowmlaod the file',async({page})=>{
+
+  await page.getByText('File Download',{exact:true}).click()
+
+  await page.getByRole('link',{name:'1102__________.png'}).click()
 })

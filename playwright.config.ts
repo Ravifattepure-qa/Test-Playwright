@@ -21,7 +21,7 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
     baseURL: 'http://localhost:3000',
     channel: 'chrome',
-    headless: true,
+    headless: false,
     screenshot:'only-on-failure',
     trace: "retain-on-failure",
     

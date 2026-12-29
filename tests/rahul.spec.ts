@@ -52,7 +52,9 @@ console.log(allcardtitle)
 
 })
 
-test.only('UI Controls',async({page})=>{
+test('UI Controls',async({page})=>{
+
+
 
 await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
  await page.getByLabel('UserName').fill("rahulshettyacademy")
@@ -73,8 +75,38 @@ await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
   await page.locator("select.form-control").selectOption("Teacher")
   await expect(page.locator("select.form-control")).toBeVisible();
 
+  // to validate the text is blinking or not 
 
  
+
+
+  
+
+})
+test('child window',async({browser})=>{
+
+
+  const context=  await browser.newContext()
+  const page=await context.newPage()
+
+  const pagelink= page.locator("[href='https://rahulshettyacademy.com/documents-request']");
+
+  await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
+
+  await page.locator("[href='https://rahulshettyacademy.com/documents-request']")
+  await expect(pagelink).toHaveAttribute('class','blinkingText')
+
+  //promise al is used to complete the steps 
+  const [newpage1]= await Promise.all([
+   
+    context.waitForEvent('page'),
+    pagelink.click()
+  ])
+
+  const title=newpage1.getByTitle('RS Academy')
+  console.log(title)
+  const text=await newpage1.locator(".red").textContent()
+  console.log(text)
 
 
 
